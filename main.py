@@ -1,5 +1,5 @@
 import snake
-import pygame # type: ignore
+import pygame
 
 pygame.init()  # pygameを初期化
 screen = pygame.display.set_mode((snake.WINDOW_WIDTH, snake.WINDOW_HEIGHT ))  # ウィンドウサイズ指定
@@ -9,6 +9,7 @@ square_num = 10
 square_size = snake.WINDOW_WIDTH//square_num
 crossedPoint = []
 
+# ステージ背景の描写
 def drawGrid():
     for i in range(square_num):
         pygame.draw.line(screen, (255,255,255), (0,i*square_size), (snake.WINDOW_WIDTH,i*square_size), 3)
@@ -21,8 +22,6 @@ for i in range(square_num):
 
 object = snake.Snake()
 subs = []
-for i in range(object.length):
-    subs.append(snake.Snake(object.currentPositionX(), object.currentPositionY()))
 
 clock = pygame.time.Clock()
 running = True
@@ -32,10 +31,25 @@ while running:
             running = False
     object.handleKeys()
     if(object.position in crossedPoint):
-            object.direction = object.nextDirection
+        if(len(subs) < object.length):
+            if(len(subs) == 0):
+                subs.append(snake.Snake(object.currentPositionX()+square_size*(object.direction[0]/-4)*len(subs), object.currentPositionY()+square_size*(object.direction[1]/-4)*len(subs)))
+            else:
+                subs.append(snake.Snake(subs[len(subs)-1].currentPositionX()+square_size*(subs[len(subs)-1].direction[0]/-4), subs[len(subs)-1].currentPositionY()+square_size*(subs[len(subs)-1].direction[1]/-4)*len(subs)))
+        object.direction = object.nextDirection
+        subs[0].nextDirection = object.direction
+    for i in range(len(subs)):
+        if(subs[i].position in crossedPoint): # ケツ用
+            subs[i].direction = subs[i].nextDirection
+            if(i == 0):
+                subs[i].nextDirection = object.direction
+            else:
+                subs[i].nextDirection = subs[i-1].direction
     object.move()
+    for i in subs: # ケツ用
+        i.move()
     screen.fill((0, 0, 128))
-    drawGrid()
+    drawGrid() # 背景の格子を描写
     if(object.position[0]+square_size > snake.WINDOW_WIDTH or
                 object.position[1]+square_size > snake.WINDOW_HEIGHT or 
                 object.position[0] < 0 or 
@@ -62,6 +76,8 @@ while running:
             pygame.display.flip()  # 画面更新
             clock.tick(60) # FPS
     pygame.draw.rect(screen, (255,255,255), (object.position[0],object.position[1],square_size,square_size)) #(positionX,positionY,width,height)
+    for i in subs:# ケツ用
+        pygame.draw.rect(screen, (255,255,255), (i.position[0],i.position[1],square_size,square_size))
     pygame.display.flip()  # 画面更新
     clock.tick(60) # FPS
 

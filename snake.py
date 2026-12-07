@@ -1,4 +1,4 @@
-import pygame #type: ignore
+import pygame
 
 WINDOW_HEIGHT = 480
 WINDOW_WIDTH  = 480
@@ -11,7 +11,7 @@ death = (0,0)
 
 class Snake:    
     def __init__(self, x=None, y=None):
-        self.length = 3
+        self.length = 3             # 蛇の長さ
         self.direction = right
         
         self.nextDirection = right
