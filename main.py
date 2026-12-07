@@ -73,6 +73,7 @@ while running:
                         if event.key == pygame.K_r:
                             gameover = False
                             object.RESET()  #キューブの状態初期化
+                            subs.clear()
             pygame.display.flip()  # 画面更新
             clock.tick(60) # FPS
     pygame.draw.rect(screen, (255,255,255), (object.position[0],object.position[1],square_size,square_size)) #(positionX,positionY,width,height)

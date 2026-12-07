@@ -49,3 +49,5 @@ class Snake:
     
     def RESET(self): #R押下時に蛇の状態初期化
         self.position = [(WINDOW_WIDTH/2),(WINDOW_HEIGHT/2)]
+        self.direction = right
+        self.nextDirection = right
